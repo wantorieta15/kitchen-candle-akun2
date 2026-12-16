@@ -20,9 +20,14 @@ Safety: burn on a heatproof surface max 4 hours, never unattended or near curtai
 
 
 def output_dir() -> str:
+    """First CLI argument wins, then the harness env vars, then /output."""
     if len(sys.argv) > 1 and sys.argv[1]:
         return sys.argv[1]
-    return os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    for name in ("MAKEFUN_OUTPUT_DIR", "OUTPUT_DIR"):
+        value = os.environ.get(name)
+        if value:
+            return value
+    return "/output"
 
 
 def main() -> None:
